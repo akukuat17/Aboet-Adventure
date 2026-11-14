@@ -21,8 +21,8 @@ export default function RekapHarian({ labels, pendapatan, pesanan }: { labels: s
         {ticks.map((t) => (
           <g key={t}>
             <line x1={L} x2={W - Rr} y1={T + ih - t * ih} y2={T + ih - t * ih} stroke="#e5e7eb" />
-            <text x={L - 6} y={T + ih - t * ih + 4} textAnchor="end" fontSize="14" fill="#6b7d70">{ringkas(Math.round(maxP * t))}</text>
-            <text x={W - Rr + 6} y={T + ih - t * ih + 4} fontSize="14" fill="#d4351c">{Math.round(maxQ * t * 10) / 10 % 1 === 0 ? Math.round(maxQ * t) : ''}</text>
+            <text x={L - 6} y={T + ih - t * ih + 4} textAnchor="end" fontSize="20" fill="#6b7d70">{ringkas(Math.round(maxP * t))}</text>
+            <text x={W - Rr + 6} y={T + ih - t * ih + 4} fontSize="20" fill="#d4351c">{Math.round(maxQ * t * 10) / 10 % 1 === 0 ? Math.round(maxQ * t) : ''}</text>
           </g>
         ))}
         {pendapatan.map((v, i) => v > 0 && (
@@ -34,7 +34,7 @@ export default function RekapHarian({ labels, pendapatan, pesanan }: { labels: s
         {pesanan.map((v, i) => v > 0 && (
           <circle key={i} cx={x(i)} cy={yQ(v)} r="3" fill="#d4351c"><title>{`Tgl ${labels[i]}: ${v} pesanan`}</title></circle>
         ))}
-        {labels.map((l, i) => (i % 3 === 0 || i === n - 1) && <text key={l} x={x(i)} y={H - 10} textAnchor="middle" fontSize="14" fill="#6b7d70">{l}</text>)}
+        {labels.map((l, i) => (i % 3 === 0 || i === n - 1) && <text key={l} x={x(i)} y={H - 10} textAnchor="middle" fontSize="20" fill="#6b7d70">{l}</text>)}
       </svg>
       <div className="flex justify-center gap-5 text-xs text-gray-600 mt-2">
         <span className="flex items-center gap-1.5"><i style={{ width: 10, height: 10, background: '#1f7a46', borderRadius: 2, display: 'inline-block' }} /> Pendapatan (Rp)</span>

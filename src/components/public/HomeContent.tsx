@@ -55,13 +55,13 @@ export default function HomeContent({ kategori }: { kategori: KategoriKartu[] })
         <span className="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
       </div>
 
-      <nav className="category-row" aria-label="Kategori wahana">
+      <nav className="category-row" aria-label="Kategori wahana" style={{ display: 'grid', gridTemplateColumns: `repeat(${Math.max(kategori.length, 1)}, minmax(0, 1fr))`, gap: 6, overflow: 'visible' }}>
         {kategori.map((k) => (
           <a key={k.id} href={`#kategori-${k.slug}`} className="category-chip">
             <span className="cat-icon" style={{ background: k.warnaBg }}>
               <span className="material-symbols-outlined" style={s(`color:${k.warnaIkon}; font-size:26px;`)}>{k.ikon}</span>
             </span>
-            <span className="lbl">{k.nama}</span>
+            <span className="lbl" style={{ whiteSpace: 'normal', lineHeight: 1.25, textAlign: 'center', overflowWrap: 'anywhere' }}>{k.nama}</span>
           </a>
         ))}
       </nav>

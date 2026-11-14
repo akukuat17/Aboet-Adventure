@@ -46,12 +46,12 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
         {cards.map((c, i) => (
           <div key={c.label} className="stat-card animate-slide-up" style={{ animationDelay: `${i * 80}ms` }}>
-            <div className="flex items-center justify-between">
-              <div>
+            <div className="flex items-center justify-between gap-2">
+              <div className="min-w-0">
                 <p className="text-sm font-medium text-gray-500">{c.label}</p>
-                <p className="font-heading font-extrabold text-3xl text-gray-900 mt-1">{c.nilai}</p>
+                <p className="font-heading font-extrabold text-gray-900 mt-1" style={{ fontSize: 'clamp(20px, 2.1vw, 30px)' }}>{c.nilai}</p>
               </div>
-              <div className={'stat-icon ' + c.warna}><span className="material-symbols-outlined">{c.ikon}</span></div>
+              <div className={'stat-icon flex-shrink-0 ' + c.warna}><span className="material-symbols-outlined">{c.ikon}</span></div>
             </div>
           </div>
         ))}

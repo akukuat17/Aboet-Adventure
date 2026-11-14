@@ -411,17 +411,15 @@ textarea:focus-visible {
 
 /* Category Row */
 .category-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 26px 20px 8px;
-  scrollbar-width: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  align-items: start;
+  gap: 6px;
+  padding: 26px 16px 8px;
 }
 .category-row::-webkit-scrollbar { display: none; }
 .category-chip {
-  flex-shrink: 0;
-  width: 60px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -461,8 +459,9 @@ textarea:focus-visible {
   font-size: 12.5px;
   font-weight: 700;
   color: var(--text);
-  white-space: nowrap;
+  line-height: 1.25;
   text-align: center;
+  overflow-wrap: anywhere;
   transition: color var(--transition-fast);
 }
 .category-chip:hover .lbl {
@@ -2034,9 +2033,9 @@ input:focus::placeholder, select:focus::placeholder, textarea:focus::placeholder
 .hero-brand .hero-logo { box-shadow: 0 10px 28px rgba(80,0,0,.38), 0 0 0 6px rgba(255,255,255,.22); }
 
 /* ───────── Kategori: jarak antar chip lebih lega ───────── */
-.category-row { justify-content: flex-start; gap: 22px; padding: 28px 24px 10px; }
-.category-chip { width: auto !important; min-width: 84px; gap: 10px; padding: 0 4px; }
-@media (min-width: 768px) { .category-row { justify-content: center; gap: 56px; padding: 40px; } .category-chip { width: auto !important; } }
+.category-row { gap: 6px; padding: 28px 12px 10px; }
+.category-chip { width: auto !important; min-width: 0; gap: 10px; padding: 0 2px; }
+@media (min-width: 768px) { .category-row { display: flex !important; justify-content: center; gap: 56px !important; padding: 40px; } .category-chip { width: auto !important; } .category-chip .lbl { white-space: nowrap !important; } }
 
 /* ───────── Slider foto detail ───────── */
 .detail-hero.detail-hero-slider { background: var(--primary-soft); }
