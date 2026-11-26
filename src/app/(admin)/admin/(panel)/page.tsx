@@ -43,7 +43,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         <p className="text-gray-600 mt-1">Statistik orang yang sampai klik konfirmasi ke WhatsApp</p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
         {cards.map((c, i) => (
           <div key={c.label} className="stat-card animate-slide-up" style={{ animationDelay: `${i * 80}ms` }}>
             <div className="flex items-center justify-between gap-2">

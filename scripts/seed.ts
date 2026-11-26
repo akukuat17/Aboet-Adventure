@@ -3,7 +3,7 @@ import bcrypt from 'bcryptjs';
 import { and, eq, isNull, sql } from 'drizzle-orm';
 import { getDb, schema } from '../src/db';
 import { SEED_KATEGORI, SEED_PAKET, ringkasTier } from '../src/db/seed-data';
-import { SETTING_DEFAULTS } from '../src/lib/settings';
+import { SETTING_DEFAULTS, WA_FAMILY_LAMA } from '../src/lib/settings';
 
 const { kategori, paket, pengaturan, adminUsers, pemesanan } = schema;
 
@@ -58,6 +58,15 @@ async function main() {
 
   for (const [kunci, def] of Object.entries(SETTING_DEFAULTS)) {
     await db.insert(pengaturan).values({ kunci, nilai: def.nilai, tipe: def.tipe, label: def.label }).onConflictDoNothing({ target: pengaturan.kunci });
+  }
+  // Instagram resmi: ganti nilai bawaan lama (hanya jika belum diubah admin)
+  {
+    await db.update(pengaturan).set({ nilai: SETTING_DEFAULTS.profil_instagram.nilai }).where(and(eq(pengaturan.kunci, 'profil_instagram'), eq(pengaturan.nilai, 'https://instagram.com/aboetadventure')));
+  }
+
+  // Template WA family baru (hanya jika belum diubah admin)
+  {
+    await db.update(pengaturan).set({ nilai: SETTING_DEFAULTS.wa_template_family.nilai }).where(and(eq(pengaturan.kunci, 'wa_template_family'), eq(pengaturan.nilai, WA_FAMILY_LAMA)));
   }
 
   const email = process.env.ADMIN_EMAIL || 'admin@aboet.com';

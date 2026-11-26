@@ -59,7 +59,7 @@ export default async function Rekap({ searchParams }: { searchParams: Promise<{ 
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
         {kartu.map((k) => (
           <div key={k.l} className="card"><div className="card-body">
             <p className="text-sm text-gray-500">{k.l}</p>

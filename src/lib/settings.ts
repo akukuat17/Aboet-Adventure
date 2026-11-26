@@ -1,7 +1,10 @@
+/** Template family lama (untuk migrasi otomatis bila admin belum mengubahnya) */
+export const WA_FAMILY_LAMA = 'Halo Aboet Adventure, saya ingin memesan:\nPaket: {paket}\nNama: {nama}\nTanggal: {tanggal}\nJumlah: {jumlah} {satuan}\nEstimasi: {estimasi}\nCatatan: {catatan}';
+
 export const SETTING_DEFAULTS: Record<string, { nilai: string | null; tipe: 'text' | 'textarea' | 'image'; label: string }> = {
   wa_number: { nilai: '6285799001985', tipe: 'text', label: 'Nomor WhatsApp Aboet' },
   wa_template_family: {
-    nilai: 'Halo Aboet Adventure, saya ingin memesan:\nPaket: {paket}\nNama: {nama}\nTanggal: {tanggal}\nJumlah: {jumlah} {satuan}\nEstimasi: {estimasi}\nCatatan: {catatan}',
+    nilai: 'Baik Kak Kalo sudah Fix untuk Kegiatan Silahkan di Isi Formulir :\n\n*BOOKING WISATA ABOET ADVENTURE*\n>Nama/ Group : {nama}\n>Tgl Kegiatan  : {tanggal}\n>Jml Peserta   : {jumlah} {satuan}\n>Rute/Paket yang dipilih : {paket}\n>Kontak Darurat :\n>Colaborasi IG :\n\nADDITIONAL REQUEST:\n[   ] Makan Siang\n[   ] Snack Break\n\nSYARAT & KETENTUAN:\n✅ Reservasi SAH apabila sudah masuk deposit sebesar 50% dari Total Biaya.\n✅ Pelunasan dilakukan 3 H Sebelum Kegiatan/ dilokasi\n✅ Pembatalan kegiatan tidak dapat dilakukan pada saat hari H\n✅ Kegiatan bisa di Rescedule jika memang ada hal yang mendesak, minimal konfirmasi paling telat 3 hari sebelum kegiatan',
     tipe: 'textarea',
     label: 'Template WA Family',
   },
@@ -22,7 +25,7 @@ export const SETTING_DEFAULTS: Record<string, { nilai: string | null; tipe: 'tex
     label: 'Jam Operasional',
   },
   profil_telepon: { nilai: '0857-9900-1985', tipe: 'text', label: 'Nomor Telepon' },
-  profil_instagram: { nilai: 'https://instagram.com/aboetadventure', tipe: 'text', label: 'Instagram' },
+  profil_instagram: { nilai: 'https://www.instagram.com/aboetadventuresentul', tipe: 'text', label: 'Instagram' },
   profil_facebook: { nilai: 'https://facebook.com/aboetadventure', tipe: 'text', label: 'Facebook' },
   profil_foto: { nilai: null, tipe: 'image', label: 'Foto Profil' },
 };
