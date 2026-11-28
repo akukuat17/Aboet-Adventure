@@ -55,7 +55,7 @@ export default function LoginForm({ reset = false }: { reset?: boolean }) {
           {state?.error && <div className="error" role="alert">{state.error}</div>}
           <SubmitButton className="lbtn" pendingText="Memeriksa…">Masuk</SubmitButton>
         </form>
-        <p style={{ marginTop: 16, fontSize: 13, color: '#6b7280', textAlign: 'center' }}>Ingin ubah password atau email login? Masuk dahulu, lalu buka menu <strong>Akun Saya</strong>.<br />Lupa password? <a href="/admin/lupa-password" style={{ color: '#1f7a46', fontWeight: 700 }}>Reset di sini</a>.</p>
+        <p style={{ marginTop: 16, fontSize: 13, color: '#6b7280', textAlign: 'center' }}>Lupa password? <a href="/admin/lupa-password" style={{ color: '#1f7a46', fontWeight: 700 }}>Reset di sini</a>.</p>
       </div>
     </div>
   );

@@ -7,7 +7,7 @@ import { getDb, schema } from '@/db';
 import { getSettings } from '@/lib/queries';
 import { hariIniISO, randomKode, rupiah, tanggalPanjang } from '@/lib/format';
 import { normalisasiWa, WA_REGEX } from '@/lib/validation';
-import { ADDITIONAL_OPSI, formatAdditional, isiTemplate, waUrl } from '@/lib/wa';
+import { ADDITIONAL_OPSI, formatAdditional, isiTemplate, selaraskanAdditional, waUrl } from '@/lib/wa';
 
 export type BookingState = { errors?: Record<string, string> } | null;
 
@@ -64,7 +64,7 @@ export async function buatPemesanan(_prev: BookingState, fd: FormData): Promise<
   (await cookies()).set('pemesanan_id', String(pemesananId), { httpOnly: true, sameSite: 'lax', path: '/', maxAge: 60 * 60 * 6 });
 
   const set = await getSettings(['wa_number', 'wa_template_family']);
-  const pesan = isiTemplate(set.wa_template_family ?? '', {
+  const pesan = isiTemplate(selaraskanAdditional(set.wa_template_family ?? '', additional), {
     paket: p.nama,
     nama,
     tanggal: tanggalPanjang(tanggal),
