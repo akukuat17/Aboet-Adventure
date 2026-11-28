@@ -4,6 +4,7 @@ import { useActionState, useEffect, useState } from 'react';
 import { buatPemesanan } from '@/app/(public)/booking/actions';
 import { s } from '@/lib/css';
 import { rupiah } from '@/lib/format';
+import { ADDITIONAL_OPSI } from '@/lib/wa';
 import { normalisasiWa, WA_REGEX } from '@/lib/validation';
 
 type Props = {
@@ -22,6 +23,8 @@ export default function BookingForm({ paket, waKorporatUrl }: Props) {
   const [state, formAction, pending] = useActionState(buatPemesanan, null);
   const [tipe, setTipe] = useState<Tipe>('family');
   const [form, setForm] = useState({ nama: '', whatsapp: '', tanggal_kunjungan: '', jumlah: paket.minPeserta, catatan: '' });
+  const [additional, setAdditional] = useState<string[]>([]);
+  const toggleAdd = (o: string) => setAdditional((a) => (a.includes(o) ? a.filter((x) => x !== o) : [...a, o]));
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [today, setToday] = useState('');
   const satuan = paket.satuanHarga.toLowerCase();
@@ -118,6 +121,18 @@ export default function BookingForm({ paket, waKorporatUrl }: Props) {
             </div>
             <p style={s('font-size:12px; color:var(--text-muted); margin-top:4px;')}>Minimum: {paket.minPeserta} {satuan}</p>
             {errors.jumlah && <span id="jumlah-error" style={s(ERR)} role="alert">{errors.jumlah}</span>}
+          </div>
+
+          <div style={s('margin-bottom:16px;')}>
+            <label style={s(LABEL)}>Additional Request</label>
+            <div style={s('display:flex; gap:10px; flex-wrap:wrap;')}>
+              {ADDITIONAL_OPSI.map((o) => (
+                <label key={o} style={s(RADIO)}>
+                  <input type="checkbox" name="additional" value={o} checked={additional.includes(o)} onChange={() => toggleAdd(o)} style={s('width:18px; height:18px; accent-color:var(--primary);')} />
+                  <span style={s('font-size:14px; font-weight:600;')}>{o}</span>
+                </label>
+              ))}
+            </div>
           </div>
 
           <div style={s('margin-bottom:16px;')}>

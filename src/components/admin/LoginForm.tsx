@@ -23,7 +23,7 @@ background:var(--bg);font-family:'Atkinson Hyperlegible Next',system-ui,sans-ser
 .login-card .error{color:#dc2626;font-size:13px;margin-bottom:16px;display:block}
 `;
 
-export default function LoginForm() {
+export default function LoginForm({ reset = false }: { reset?: boolean }) {
   const [state, action] = useActionState(login, null);
   return (
     <div className="login-wrap">
@@ -34,6 +34,7 @@ export default function LoginForm() {
           <img src="/logo.png" alt="Aboet Adventure" width={56} height={56} style={{ borderRadius: '50%', flexShrink: 0 }} />
           <span className="t">Aboet Admin</span>
         </div>
+        {reset && <div role="status" style={{ background: '#dff3e6', color: '#145c34', borderRadius: 10, padding: '10px 12px', fontSize: 13, marginBottom: 12 }}>Password berhasil direset. Silakan masuk dengan password baru.</div>}
         <h1>Masuk ke Dashboard</h1>
         <p>Masukkan email dan password untuk mengakses panel admin.</p>
         <form action={action}>
@@ -54,6 +55,7 @@ export default function LoginForm() {
           {state?.error && <div className="error" role="alert">{state.error}</div>}
           <SubmitButton className="lbtn" pendingText="Memeriksa…">Masuk</SubmitButton>
         </form>
+        <p style={{ marginTop: 16, fontSize: 13, color: '#6b7280', textAlign: 'center' }}>Ingin ubah password atau email login? Masuk dahulu, lalu buka menu <strong>Akun Saya</strong>.<br />Lupa password? <a href="/admin/lupa-password" style={{ color: '#1f7a46', fontWeight: 700 }}>Reset di sini</a>.</p>
       </div>
     </div>
   );

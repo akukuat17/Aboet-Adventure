@@ -14,13 +14,12 @@ export class UploadError extends Error {}
  * - Lokal  : public/uploads
  * Mengembalikan URL publik yang disimpan di database.
  */
-export async function simpanFoto(file: File, folder: 'paket' | 'profil'): Promise<string> {
+export async function simpanFoto(file: File, folder: 'paket' | 'profil' | 'avatar', kotak?: number): Promise<string> {
   if (!file.type.startsWith('image/')) throw new UploadError('File harus berupa gambar.');
   if (file.size > MAX_BYTES) throw new UploadError('Ukuran foto maksimal 2 MB.');
 
-  const buf = await sharp(Buffer.from(await file.arrayBuffer()))
-    .rotate()
-    .resize({ width: 1200, withoutEnlargement: true })
+  const dasar = sharp(Buffer.from(await file.arrayBuffer())).rotate();
+  const buf = await (kotak ? dasar.resize(kotak, kotak, { fit: 'cover', position: 'attention' }) : dasar.resize({ width: 1200, withoutEnlargement: true }))
     .webp({ quality: 82 })
     .toBuffer();
   const nama = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.webp`;

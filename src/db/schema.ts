@@ -83,6 +83,8 @@ export const pemesanan = pgTable(
     tanggalKunjungan: date('tanggal_kunjungan', { mode: 'string' }).notNull(),
     jumlah: integer('jumlah').notNull(),
     catatan: text('catatan'),
+    /** permintaan tambahan dari form (pisah koma), mis. "Makan Siang,Snack Break" */
+    additional: text('additional'),
     estimasiTotal: bigint('estimasi_total', { mode: 'number' }).notNull(),
     hargaFinal: bigint('harga_final', { mode: 'number' }),
     /** family = perorangan/keluarga, korporat = perusahaan/instansi (diinput admin atau import) */

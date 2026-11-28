@@ -1,6 +1,6 @@
 import './_env';
 import bcrypt from 'bcryptjs';
-import { and, eq, isNull, sql } from 'drizzle-orm';
+import { and, eq, inArray, isNull, sql } from 'drizzle-orm';
 import { getDb, schema } from '../src/db';
 import { SEED_KATEGORI, SEED_PAKET, ringkasTier } from '../src/db/seed-data';
 import { SETTING_DEFAULTS, WA_FAMILY_LAMA } from '../src/lib/settings';
@@ -66,7 +66,7 @@ async function main() {
 
   // Template WA family baru (hanya jika belum diubah admin)
   {
-    await db.update(pengaturan).set({ nilai: SETTING_DEFAULTS.wa_template_family.nilai }).where(and(eq(pengaturan.kunci, 'wa_template_family'), eq(pengaturan.nilai, WA_FAMILY_LAMA)));
+    await db.update(pengaturan).set({ nilai: SETTING_DEFAULTS.wa_template_family.nilai }).where(and(eq(pengaturan.kunci, 'wa_template_family'), inArray(pengaturan.nilai, WA_FAMILY_LAMA)));
   }
 
   const email = process.env.ADMIN_EMAIL || 'admin@aboet.com';

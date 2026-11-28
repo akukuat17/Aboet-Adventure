@@ -20,6 +20,7 @@ export async function proxy(req: NextRequest) {
     }
   }
 
+  if (pathname === '/admin/lupa-password') return NextResponse.next();
   if (pathname === '/admin/login') {
     return valid ? NextResponse.redirect(new URL('/admin', req.url)) : NextResponse.next();
   }

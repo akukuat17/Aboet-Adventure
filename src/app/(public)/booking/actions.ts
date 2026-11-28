@@ -7,7 +7,7 @@ import { getDb, schema } from '@/db';
 import { getSettings } from '@/lib/queries';
 import { hariIniISO, randomKode, rupiah, tanggalPanjang } from '@/lib/format';
 import { normalisasiWa, WA_REGEX } from '@/lib/validation';
-import { isiTemplate, waUrl } from '@/lib/wa';
+import { ADDITIONAL_OPSI, formatAdditional, isiTemplate, waUrl } from '@/lib/wa';
 
 export type BookingState = { errors?: Record<string, string> } | null;
 
@@ -25,6 +25,7 @@ export async function buatPemesanan(_prev: BookingState, fd: FormData): Promise<
   const tanggal = str('tanggal_kunjungan');
   const jumlah = Number(str('jumlah'));
   const catatan = str('catatan');
+  const additional = fd.getAll('additional').map(String).filter((x) => (ADDITIONAL_OPSI as readonly string[]).includes(x));
 
   const db = await getDb();
   const [p] = await db
@@ -50,7 +51,7 @@ export async function buatPemesanan(_prev: BookingState, fd: FormData): Promise<
     try {
       const [row] = await db
         .insert(schema.pemesanan)
-        .values({ kode, paketId: p.id, nama, whatsapp, tanggalKunjungan: tanggal, jumlah, catatan: catatan || null, estimasiTotal: estimasi, status: 'baru' })
+        .values({ kode, paketId: p.id, nama, whatsapp, tanggalKunjungan: tanggal, jumlah, catatan: catatan || null, additional: additional.length ? additional.join(',') : null, estimasiTotal: estimasi, status: 'baru' })
         .returning({ id: schema.pemesanan.id });
       pemesananId = row.id;
     } catch (e) {
@@ -71,6 +72,7 @@ export async function buatPemesanan(_prev: BookingState, fd: FormData): Promise<
     satuan: p.satuanHarga,
     estimasi: rupiah(estimasi),
     catatan: catatan || '-',
+    additional: formatAdditional(additional),
   });
 
   redirect(waUrl(set.wa_number, pesan));

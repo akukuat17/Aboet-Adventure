@@ -12,9 +12,10 @@ const NAV = [
   { href: '/admin/kategori', ikon: 'category', label: 'Kategori' },
   { href: '/admin/paket', ikon: 'local_activity', label: 'Paket Wahana' },
   { href: '/admin/pengaturan', ikon: 'settings', label: 'Pengaturan' },
+  { href: '/admin/akun', ikon: 'manage_accounts', label: 'Akun Saya' },
 ];
 
-export default function AdminShell({ nama, children, flash }: { nama: string; children: React.ReactNode; flash: React.ReactNode }) {
+export default function AdminShell({ nama, avatar, children, flash }: { nama: string; avatar?: string | null; children: React.ReactNode; flash: React.ReactNode }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -94,7 +95,15 @@ export default function AdminShell({ nama, children, flash }: { nama: string; ch
             <span className="font-heading font-extrabold text-lg text-gray-900">Aboet Admin</span>
           </div>
           <div className="flex items-center gap-4">
-            <span className="text-sm text-gray-500">{nama}</span>
+            <Link href="/admin/akun" className="flex items-center gap-2 text-sm text-gray-500 hover:text-gray-800">
+              {avatar ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={avatar} alt="" width={28} height={28} className="rounded-full object-cover" style={{ width: 28, height: 28 }} />
+              ) : (
+                <span className="rounded-full bg-primary-soft text-primary-dark font-bold flex items-center justify-center" style={{ width: 28, height: 28, fontSize: 13 }}>{nama.trim().charAt(0).toUpperCase()}</span>
+              )}
+              {nama}
+            </Link>
             <form action={logout}>
               <button type="submit" className="flex items-center gap-2 px-3 py-2 text-sm text-gray-700 hover:text-primary-dark">
                 <span className="material-symbols-outlined">logout</span>

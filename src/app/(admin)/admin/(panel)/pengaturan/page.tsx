@@ -28,7 +28,7 @@ export default async function Pengaturan() {
             <div className="form-group">
               <label htmlFor="wa_template_family" className="label">Template Family <span className="text-primary">*</span></label>
               <textarea id="wa_template_family" name="wa_template_family" rows={16} required defaultValue={v('wa_template_family')} className="input textarea font-mono text-sm" />
-              <p className="text-xs text-gray-500 mt-1">Placeholder: {'{paket}, {nama}, {tanggal}, {jumlah}, {satuan}, {estimasi}, {catatan}'}</p>
+              <p className="text-xs text-gray-500 mt-1">Placeholder: {'{paket}, {nama}, {tanggal}, {jumlah}, {satuan}, {estimasi}, {catatan}, {additional}'}</p>
             </div>
             <div className="form-group">
               <label htmlFor="wa_template_korporat" className="label">Template Korporat <span className="text-primary">*</span></label>

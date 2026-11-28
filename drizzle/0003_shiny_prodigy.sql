@@ -1,0 +1,1 @@
+ALTER TABLE "pemesanan" ADD COLUMN "additional" text;

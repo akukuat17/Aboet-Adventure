@@ -9,3 +9,11 @@ export function isiTemplate(template: string, data: Record<string, string | numb
   const penuh = template.replace(/\r\n/g, '\n').replace(/\{([a-z_]+)\}/g, (_m, k: string) => (k in data ? String(data[k]) : '-'));
   return penuh;
 }
+
+/** Pilihan permintaan tambahan pada form family */
+export const ADDITIONAL_OPSI = ['Makan Siang', 'Snack Break'] as const;
+
+/** Susun daftar centang untuk template chat: yang dipilih "[✓]", lainnya "[   ]" */
+export function formatAdditional(dipilih: string[]): string {
+  return ADDITIONAL_OPSI.map((o) => `${dipilih.includes(o) ? '[✓]' : '[   ]'} ${o}`).join('\n');
+}

@@ -71,6 +71,7 @@ export default async function PemesananShow({ params }: Props) {
                 <Row label="WhatsApp">{p.whatsapp}</Row>
                 <Row label="Tanggal Kunjungan">{tanggalPanjang(p.tanggalKunjungan)}</Row>
                 <Row label="Jumlah">{p.jumlah} {satuan}</Row>
+                <Row label="Additional Request" full>{p.additional ? p.additional.split(',').join(', ') : '-'}</Row>
                 <Row label="Catatan" full>{p.catatan || '-'}</Row>
               </div>
             </div>
